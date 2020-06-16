@@ -32,6 +32,7 @@
 
 - DDR3 SDRAM
   - 더 높은 구동 주파수
+  - 800 ~ 2133 MT/s
   - CL/tRCD/tRP를 15ns에서 12ns로 더 감소
   - SSTL15 사용
   - DDR2 SDRAM보다 Timing Margin이 줄어들었기 때문에 Fly-by 구조와 Read/Write Leveling, Dynamic On-Die Termination 적용
