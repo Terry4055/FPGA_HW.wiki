@@ -29,3 +29,38 @@
        - 데이터 전송의 시간적, 전기적 특성을 정의 한다
        - Point to Point이며 단방향 직렬 인터페이스다.(중계 장치를 거치지 않는다)
        - Serdes, CDR, Driver/receiver Block에 의해 퍼포먼스가 제한 된다.
+5. 클럭 및 신호 종류
+   - Frame Clock
+       - Transport Layer의 데이터 프레임이 프레임 클럭으로 정렬 된다.
+       - Tx, Rx의 프레임 클럭 주기는 동일 해야만 한다.
+   - LMFC : Local Multi Frame Clock
+       - 멀티 프레임은 'K' 프레임들로 구성 되어 있다.
+       - LMFC는 멀티 프레임 바운더리에 정렬 된다.
+       - Multiple Device 들에 거쳐서 나타나는 프레임 클럭 위상 모호성을 해결 하기 위해 저주파수 레퍼런스로 사용 된다.
+   - Device Clock
+       - 디바이스의 프레임, 샘플링, LMFC 클럭들의 구동에 쓰이는 외부 인가 시스템 클럭
+   - Sample Clock
+       - 데이터 컨버터의 내부 변환 클럭
+   - SYSREF
+       - Subclass 1에서 LMFC 클럭이 생성되는 타임이 위상 레퍼런스로 쓰이는 신호
+       - Device Clock과 소스 동기화 되어야 한다.
+       - 상승 엣지 변이는 LMFC Alignment를 결정 한다.
+   - SYNC
+       - 단방향 (Rx --> Tx)
+       - Active Low 동작
+       - 에로 리포팅과 디바이스 동기화에 사용 된다.
+       - Subclass 2 에서 디바이스에서 LMFC Phase Align 한다.
+6. 파라미터 
+   - L : 컨버터 디바이스 당 Lane 수
+   - M : 디바이스 당 컨버터의 수
+   - F : Lane 당 프레임의 Octect의 수
+   - S : 프레임 클럭 사이클 당 컨버터 당 샘플 수
+   - Cs : 변환 샘플 당 컨트롤 비트의 수                
+7. 파라미터 예시(AD컨버터 내부 DDC 사용시)
+   Sampling Clock : 2949.12MHz
+   Decimation Rate : 6
+   L=4, M=2, F=1(프레임당 옥텟 1개씩), N'=16, K=32, S=1
+   Line rate : 4915.2Mbps
+   Frame Clock : 491.52MHz = Frame Clock * S
+   LMFC : 15.36MHz = Frame Clock / K
+   L0 = I[15:8] / L1 = I[7:0] / L2 = Q[15:8] / L3 = Q[7:0]
