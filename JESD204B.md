@@ -15,7 +15,17 @@
 4. 계층 구조(Tx)
    - Transport Layer
        - ADC나 DAC의 병렬 데이터를 직렬 데이터로 매핑 하는 계층
-   - Scarambler(optional)
-       - 
-   - Link Layer
+   - Scrambler(optional)
+       - 데이터를 무작위로 추출하여, 스펙트럼 내용을 분산 시켜서 EMI 및 간섭 문제를 일으킬 수 있는 스펙트럼 피크를 줄인다.
+       - 옵션적으로 Transport Layer 출력이 다항식(1+x^14+x^15)으로 스트램블 된다.
+       - RX에서는 디 스크램블러가 있다. 디스크램블러에서는 2개의 Octect을 받은 후에 자기 동기화 한다.
+       - Tx는 ILA(초기 레인 정렬) 동안에 De-scrambler가 자기 동기화 하도록, Early-synchronization 옵션을 지원한다.
+   - Data Link Layer
+       - 8b/10b 인코딩을 한다. 8bit Octect들을 10비트 심볼 들로 Encoding 한다.
+       - Octect to Symbol 매핑은 Running Disparity(전송 동안에 데이터 시퀀스 시작과 특정 순간 사이에 Logic 1,0의 갯수 차이)를 의존한다.
+       - DC balancing(0과 1 갯수를 똑같이 맞춤)이 AC coupling을 가능케 한다.
+       - Link Establishment에 관련된 작업이 이루어진다.(코드 그룹 동기화, 이니셜 초기 프레임 동기화, 초기 레인 동기화)
    - Physical Layer
+       - 데이터 전송의 시간적, 전기적 특성을 정의 한다
+       - Point to Point이며 단방향 직렬 인터페이스다.(중계 장치를 거치지 않는다)
+       - Serdes, CDR, Driver/receiver Block에 의해 퍼포먼스가 제한 된다.
