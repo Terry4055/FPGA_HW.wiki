@@ -1,7 +1,7 @@
 1. 표준
    - Data Converter(ADC&DAC)와 Logic Device(FPGA & ASIC) 간의 데이터 직렬 인터페이스
    - Deterministic Latency 획득 (by using Sysref)
-   - 8b/10b Encoding for Serdes 동기화, Clock Recovery, DC Balance 등이 쓰임ㅂ1
+   - 8b/10b Encoding for Serdes 동기화, Clock Recovery, DC Balance 등이 쓰임
    - Serdes와 CML(Current Mode Logic)이 섞인 물리적 인터페이스라 보면 된다.
 2. 장점
    - PCB에서 인터페이스 면적을 줄인다.
