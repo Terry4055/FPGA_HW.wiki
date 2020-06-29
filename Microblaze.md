@@ -1,6 +1,7 @@
 - 마이크로 블레이즈란, 마이크로블레이즈 임베디드 프로세서 소프트 코어를 의미한다. Xilinx FPGA 내에서 초기 FPGA 레지스터 셋팅 등의 목적으로 사용하는 Implementation용 최적화된 RISC(reduced instruction set computer)다. 작은 CPU라고 생각하자. Zynq는 ARM core가 임베디드 되어 있지만, 타 시리즈 FPGA에는 없기 때문에 이 것을 사용한다.
 
 ![Microblaze](C:/microblaze.png)
+
 - 구조
   - Program Counter는 CPU가 현재 실행하고 있는 Instruction 주소를 가르킨다.
   - Instruction Decode는 ILMB를 통해 읽어 드린 Instruction 즉 Instruction Buffer에 담긴 Instruction을 해석하여 CU 즉 Central Unit에게 넘긴다.
